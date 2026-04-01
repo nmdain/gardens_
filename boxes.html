@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="اكتشف صناديق البستنة من غاردنز - Oddbox، Flourish، Cottage. اختر الصندوق المناسب لاحتياجاتك.">
+    <title>غاردنز | الصناديق - صناديق مخصصة للشركات والهدايا</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .box-detail { margin-bottom: 4rem; background: var(--white); border-radius: 30px; overflow: hidden; box-shadow: var(--shadow); transition: all 0.3s ease; }
+        .box-detail:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+        .box-detail:last-child { margin-bottom: 0; }
+        .box-detail-content { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .box-detail-image img { width: 100%; height: 100%; object-fit: cover; min-height: 300px; }
+        .box-detail-info { padding: 2rem; }
+        .price-tag { font-size: 2rem; color: var(--primary-green); font-weight: bold; margin: 1rem 0; }
+        .features-list { list-style: none; margin: 1.5rem 0; }
+        .features-list li { padding: 0.5rem 0; padding-right: 1.5rem; position: relative; }
+        .features-list li::before { content: '🌱'; position: absolute; right: -0.5rem; color: var(--primary-green); }
+        
+        /* قسم الصناديق المخصصة */
+        .custom-boxes-section {
+            margin-top: 4rem;
+            background: linear-gradient(135deg, var(--beige) 0%, #e8e0d4 100%);
+            border-radius: 40px;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .custom-boxes-section::before {
+            content: '🎁';
+            position: absolute;
+            font-size: 150px;
+            opacity: 0.1;
+            bottom: -30px;
+            left: -30px;
+            pointer-events: none;
+        }
+        .custom-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .custom-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .custom-header p {
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--brown);
+            font-size: 1.1rem;
+        }
+        .custom-features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .custom-feature-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+        .custom-feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        .custom-feature-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--beige);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+        .custom-feature-icon i {
+            font-size: 2rem;
+            color: var(--primary-green);
+        }
+        .custom-feature-card h4 {
+            margin-bottom: 0.5rem;
+            color: var(--brown);
+        }
+        .custom-feature-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        .custom-packages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .package-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .package-card:hover {
+            border-color: var(--primary-green);
+            transform: translateY(-5px);
+        }
+        .package-card.recommended {
+            border-color: var(--sunflower);
+            position: relative;
+            overflow: hidden;
+        }
+        .package-card.recommended::before {
+            content: 'الأكثر طلباً';
+            position: absolute;
+            top: 15px;
+            right: -35px;
+            background: var(--sunflower);
+            color: var(--brown);
+            padding: 5px 40px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            transform: rotate(45deg);
+            white-space: nowrap;
+        }
+        .package-price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-green);
+            margin: 1rem 0;
+        }
+        .package-price small {
+            font-size: 0.9rem;
+            color: #999;
+        }
+        .package-features {
+            list-style: none;
+            text-align: right;
+            margin: 1rem 0;
+        }
+        .package-features li {
+            padding: 0.3rem 0;
+            padding-right: 1.2rem;
+            position: relative;
+            font-size: 0.9rem;
+        }
+        .package-features li::before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            color: var(--primary-green);
+            font-weight: bold;
+        }
+        .custom-cta {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+        .contact-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+        .info-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            margin: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--brown);
+        }
+        @media (max-width: 768px) {
+            .box-detail-content { grid-template-columns: 1fr; }
+            .custom-boxes-section { padding: 1.5rem; }
+            .custom-header h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">غاردنز <span>🌱</span></a>
+            <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="boxes.html" class="active">الصناديق</a></li>
+                <li><a href="activities.html">الأنشطة</a></li>
+                <li><a href="contact.html">تواصل معنا</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero" style="padding: 60px 0;">
+        <div class="container">
+            <div class="hero-content">
+                <h1>صناديق البستنة</h1>
+                <p>اختر الصندوق المثالي لبدء رحلتك في عالم البستنة. نقدم لك ثلاثة خيارات مميزة تناسب احتياجاتك ومستوى خبرتك، بالإضافة إلى صناديق مخصصة للشركات والمناسبات الخاصة.</p>
+            </div>
+        </div>
+    </header>
+
+    <section class="section section-light" style="padding-top: 0;">
+        <div class="container">
+            <!-- Oddbox Section -->
+            <div id="oddbox" class="box-detail">
+                <div class="box-detail-content">
+                    <div class="box-detail-image"><img src="https://images.unsplash.com/photo-1597362925123-77861d3fbac7?w=600" alt="Oddbox"></div>
+                    <div class="box-detail-info">
+                        <h2>Oddbox 🥕</h2>
+                        <p class="price-tag">$29 / شهرياً</p>
+                        <p>صندوق المنتجات الغريبة يجمع بين الخضروات غير الطبيعية التي قد ترفضها المتاجر الكبرى، لكنها تحتفظ بقيمتها الغذائية العالية ومذاقها الرائع.</p>
+                        <ul class="features-list">
+                            <li><strong>خضروات غير طبيعية</strong> - خضروات وفواكه ذات أشكال غير تقليدية</li>
+                            <li><strong>مدونة أسبوعية</strong> - وصفات وأفكار مبتكرة لاستخدام المنتجات</li>
+                            <li><strong>شحن أسبوعي مجاني</strong> - توصيل إلى باب منزلك</li>
+                            <li><strong>بذور الخضروات</strong> - بذور موسمية لتزرعها بنفسك</li>
+                            <li><strong>تقليل هدر الطعام</strong> - ساهم في حماية البيئة</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-primary">اشترك الآن</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flourish Section -->
+            <div id="flourish" class="box-detail">
+                <div class="box-detail-content">
+                    <div class="box-detail-image"><img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=600" alt="Flourish"></div>
+                    <div class="box-detail-info">
+                        <h2>Flourish 🌿</h2>
+                        <p class="price-tag">$79 / فصلية</p>
+                        <p>صندوق زراعة المنتجات الشامل، مصمم خصيصاً للمبتدئين الذين يرغبون في بدء رحلتهم الزراعية بثقة.</p>
+                        <ul class="features-list">
+                            <li><strong>4 صناديق في السنة</strong> - صندوق لكل موسم (ربيع، صيف، خريف، شتاء)</li>
+                            <li><strong>بذور مع صواني البذور</strong> - بذور مختارة مع صواني زراعة عالية الجودة</li>
+                            <li><strong>علبة ري عملية</strong> - أداة ري احترافية لسقي نباتاتك بدقة</li>
+                            <li><strong>صابون يدوي طبيعي</strong> - مصنوع يدوياً ولم يجر اختباره على الحيوانات</li>
+                            <li><strong>دليل زراعة مفصل</strong> - تعليمات خطوة بخطوة</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-primary">اشترك الآن</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cottage Section -->
+            <div id="cottage" class="box-detail">
+                <div class="box-detail-content">
+                    <div class="box-detail-image"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600" alt="Cottage"></div>
+                    <div class="box-detail-info">
+                        <h2>Cottage 🏡</h2>
+                        <p class="price-tag">$35 / شهرياً</p>
+                        <p>صندوق الكوخ يضفي لمسة ريفية ساحرة على حديقتك. مثالي لعشاق الزهور البرية والطابع الطبيعي.</p>
+                        <ul class="features-list">
+                            <li><strong>صندوق شهري</strong> - منتجات متنوعة تصل كل شهر إلى باب منزلك</li>
+                            <li><strong>بذور الزهور البرية</strong> - تشكيلة من أجمل الزهور البرية المحلية</li>
+                            <li><strong>بطاقات الحقائق والمعلومات</strong> - معلومات عن كل نبتة وكيفية العناية بها</li>
+                            <li><strong>علامات البذور والخيوط</strong> - أدوات لتحديد وترتيب نباتاتك</li>
+                            <li><strong>نصائح أسبوعية</strong> - إرشادات للعناية بالزهور</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-primary">اشترك الآن</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================
+                 قسم الصناديق المخصصة - Custom Boxes Section
+            ============================================ -->
+            <div class="custom-boxes-section" id="custom-boxes">
+                <div class="custom-header">
+                    <h2>🎁 صناديق مخصصة للشركات والهدايا</h2>
+                    <p>نقدم حلولاً مبتكرة للشركات والمؤسسات والمناسبات الخاصة. صمم صندوقك المثالي مع غاردنز</p>
+                </div>
+
+                <!-- المميزات -->
+                <div class="custom-features-grid">
+                    <div class="custom-feature-card">
+                        <div class="custom-feature-icon"><i class="fas fa-building"></i></div>
+                        <h4>للشركات والمؤسسات</h4>
+                        <p>صناديق هدايا مخصصة للموظفين والعملاء والشركاء مع إمكانية إضافة شعار شركتك</p>
+                    </div>
+                    <div class="custom-feature-card">
+                        <div class="custom-feature-icon"><i class="fas fa-gift"></i></div>
+                        <h4>للمناسبات الخاصة</h4>
+                        <p>صناديق مميزة للمناسبات: الأعراس، أعياد الميلاد، المواليد الجدد، والمناسبات العائلية</p>
+                    </div>
+                    <div class="custom-feature-card">
+                        <div class="custom-feature-icon"><i class="fas fa-palette"></i></div>
+                        <h4>تصميم حسب الطلب</h4>
+                        <p>اختر المحتويات التي تناسب ذوقك، واختر العبوة المناسبة، وأضف لمساتك الشخصية</p>
+                    </div>
+                    <div class="custom-feature-card">
+                        <div class="custom-feature-icon"><i class="fas fa-truck-fast"></i></div>
+                        <h4>شحن بكميات كبيرة</h4>
+                        <p>خدمة شحن خاصة للطلبات الكبيرة مع خصومات تصل إلى 25% حسب الكمية</p>
+                    </div>
+                </div>
+
+                <!-- باقات الأسعار -->
+                <h3 style="text-align: center; margin-bottom: 1rem;">📦 باقات الصناديق المخصصة</h3>
+                <div class="custom-packages">
+                    <div class="package-card">
+                        <h4>الباقة الأساسية</h4>
+                        <div class="package-price">$199 <small>/لـ 10 صناديق</small></div>
+                        <ul class="package-features">
+                            <li>اختيار صندوق واحد من صناديقنا الثلاثة</li>
+                            <li>تغليف مميز مع شعار الشركة</li>
+                            <li>بطاقة هدية شخصية</li>
+                            <li>شحن مجاني داخل الأردن</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-outline" style="margin-top: 1rem;">طلب عرض</a>
+                    </div>
+                    <div class="package-card recommended">
+                        <h4>الباقة الاحترافية</h4>
+                        <div class="package-price">$499 <small>/لـ 25 صندوق</small></div>
+                        <ul class="package-features">
+                            <li>مزيج من الصناديق حسب اختيارك</li>
+                            <li>تغليف فاخر مع شعار مطبوع</li>
+                            <li>بطاقة هدية مخصصة + رسالة شكر</li>
+                            <li>إمكانية إضافة منتجات إضافية</li>
+                            <li>شحن مجاني + هدية إضافية مجانية</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-primary" style="margin-top: 1rem;">طلب عرض</a>
+                    </div>
+                    <div class="package-card">
+                        <h4>الباقة VIP</h4>
+                        <div class="package-price">$999 <small>/لـ 50 صندوق</small></div>
+                        <ul class="package-features">
+                            <li>تصميم حصري للصندوق حسب طلبك</li>
+                            <li>محتويات مخصصة بالكامل</li>
+                            <li>تغليف فاخر مع شعار ثلاثي الأبعاد</li>
+                            <li>كتيب تعريف بالشركة ومنتجاتها</li>
+                            <li>شحن سريع + جلسة استشارية مجانية</li>
+                            <li>خصم 20% على الطلبات المستقبلية</li>
+                        </ul>
+                        <a href="contact.html" class="btn btn-outline" style="margin-top: 1rem;">طلب عرض</a>
+                    </div>
+                </div>
+
+                <!-- خيارات التخصيص -->
+                <div style="background: rgba(255,255,255,0.5); border-radius: 20px; padding: 1.5rem; margin: 2rem 0;">
+                    <h3 style="text-align: center; margin-bottom: 1rem;">✨ خيارات التخصيص المتاحة</h3>
+                    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;">
+                        <span class="info-badge"><i class="fas fa-tag"></i> إضافة شعار الشركة</span>
+                        <span class="info-badge"><i class="fas fa-envelope"></i> بطاقات هدية مخصصة</span>
+                        <span class="info-badge"><i class="fas fa-box"></i> تغليف فاخر بألوان الشركة</span>
+                        <span class="info-badge"><i class="fas fa-seedling"></i> اختيار محتويات الصندوق</span>
+                        <span class="info-badge"><i class="fas fa-calendar"></i> جدولة مواعيد التسليم</span>
+                        <span class="info-badge"><i class="fas fa-message"></i> رسالة ترحيب مخصصة</span>
+                    </div>
+                </div>
+
+                <!-- نموذج طلب سريع -->
+                <div style="background: var(--white); border-radius: 20px; padding: 2rem; margin: 2rem 0;">
+                    <h3 style="text-align: center; margin-bottom: 1rem;">📝 طلب صندوق مخصص</h3>
+                    <p style="text-align: center; margin-bottom: 1.5rem;">املأ النموذج وسيتواصل معك فريق المبيعات خلال 24 ساعة</p>
+                    <form action="#" method="POST" style="max-width: 600px; margin: 0 auto;">
+                        <div class="form-group">
+                            <label for="custom-name">الاسم الكامل</label>
+                            <input type="text" id="custom-name" required placeholder="أدخل اسمك">
+                        </div>
+                        <div class="form-group">
+                            <label for="custom-email">البريد الإلكتروني</label>
+                            <input type="email" id="custom-email" required placeholder="example@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="custom-phone">رقم الهاتف</label>
+                            <input type="tel" id="custom-phone" required placeholder="+962 7 1234 5678">
+                        </div>
+                        <div class="form-group">
+                            <label for="custom-type">نوع الطلب</label>
+                            <select id="custom-type">
+                                <option>صناديق للشركات / موظفين</option>
+                                <option>هدايا للعملاء</option>
+                                <option>صناديق لمناسبة خاصة</option>
+                                <option>طلب بكميات كبيرة</option>
+                                <option>استفسار عام عن الصناديق المخصصة</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="custom-message">تفاصيل الطلب</label>
+                            <textarea id="custom-message" rows="3" placeholder="الكمية المطلوبة، الميزانية المتوقعة، أي تفاصيل إضافية..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">إرسال طلب الحصول على عرض سعر</button>
+                    </form>
+                </div>
+
+                <!-- معلومات الاتصال المباشر -->
+                <div class="custom-cta">
+                    <h3>📞 تواصل مباشر مع فريق المبيعات</h3>
+                    <div class="contact-buttons">
+                        <a href="tel:+962712345678" class="btn btn-primary"><i class="fas fa-phone"></i> اتصل الآن</a>
+                        <a href="mailto:corporate@gardens.com" class="btn btn-secondary"><i class="fas fa-envelope"></i> corporate@gardens.com</a>
+                        <a href="https://wa.me/962712345678" class="btn btn-secondary"><i class="fab fa-whatsapp"></i> واتساب</a>
+                    </div>
+                    <p style="margin-top: 1.5rem; font-size: 0.9rem; color: #666;">
+                        <i class="fas fa-clock"></i> فريق المبيعات متاح الأحد - الخميس من 9 صباحاً إلى 6 مساءً
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div><h4>غاردنز</h4><p>نقدم أفضل صناديق البستنة للمبتدئين والهواة، مع خدمات استشارية ومجتمع بستنة نابض بالحياة.</p><div class="social-links"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div></div>
+                <div><h4>روابط سريعة</h4><ul class="footer-links"><li><a href="index.html">الرئيسية</a></li><li><a href="boxes.html">الصناديق</a></li><li><a href="activities.html">الأنشطة</a></li><li><a href="contact.html">تواصل معنا</a></li></ul></div>
+                <div><h4>صناديقنا</h4><ul class="footer-links"><li><a href="boxes.html#oddbox">Oddbox</a></li><li><a href="boxes.html#flourish">Flourish</a></li><li><a href="boxes.html#cottage">Cottage</a></li><li><a href="boxes.html#custom-boxes">صناديق مخصصة</a></li></ul></div>
+                <div><h4>تواصل معنا</h4><ul class="footer-links"><li><i class="fas fa-envelope"></i> info@gardens.com</li><li><i class="fas fa-phone"></i> +962 7 1234 5678</li><li><i class="fas fa-map-marker-alt"></i> عمان، الأردن</li></ul></div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2024 غاردنز. جميع الحقوق محفوظة. صناديق مخصصة للشركات والهدايا.</p></div>
+        </div>
+    </footer>
+
+    <!-- بوت المحادثة -->
+    <div class="chatbot-button" id="chatbotButton" title="فتح المساعد الذكي"><i class="fas fa-comment-dots"></i></div>
+    <div class="chatbot-window" id="chatbotWindow">
+        <div class="chatbot-header">
+            <h3><i class="fas fa-seedling"></i> مساعد غاردنز الذكي</h3>
+            <div>
+                <button class="close-chat" id="speakChatMessage" title="قراءة آخر رسالة" style="background: none; border: none; color: white; margin-left: 10px; cursor: pointer;"><i class="fas fa-volume-up"></i></button>
+                <button class="close-chat" id="closeChat" title="إغلاق" style="background: none; border: none; color: white; cursor: pointer;"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="welcome-message"><p>🌱 <strong>مرحباً بك في غاردنز!</strong></p><p>أنا مساعدك الشخصي للبستنة. يمكنني مساعدتك في:</p><p>📦 معلومات عن الصناديق • 💰 الأسعار والاشتراكات<br>🎁 صناديق مخصصة للشركات • 📞 التواصل مع الدعم</p></div>
+        </div>
+        <div class="chatbot-input-area">
+            <input type="text" class="chatbot-input" id="chatbotInput" placeholder="اكتب سؤالك هنا...">
+            <button class="send-message" id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+        </div>
+        <div style="padding: 8px; text-align: center; font-size: 0.7rem; color: #999; border-top: 1px solid #eee;"><i class="fas fa-microphone-alt"></i> انقر على أي رد لسماعه</div>
+    </div>
+
+    <!-- شريط إمكانية الوصول -->
+    <div class="accessibility-toolbar">
+        <button class="accessibility-btn" id="accessibilityToggle"><i class="fas fa-universal-access"></i></button>
+        <button class="accessibility-btn" id="darkModeToggle"><i class="fas fa-moon"></i></button>
+        <button class="accessibility-btn" id="readModeToggle"><i class="fas fa-volume-up"></i></button>
+        <button class="accessibility-btn" id="resetAccessibility"><i class="fas fa-undo-alt"></i></button>
+    </div>
+    <div class="accessibility-menu" id="accessibilityMenu">
+        <div class="accessibility-menu-header"><h4><i class="fas fa-universal-access"></i> إمكانية الوصول</h4><button class="close-menu" id="closeAccessibilityMenu"><i class="fas fa-times"></i></button></div>
+        <div class="accessibility-menu-content">
+            <div class="menu-section"><h5>📏 حجم الخط</h5><div class="font-controls"><button class="font-btn" data-size="small">صغير</button><button class="font-btn" data-size="medium">عادي</button><button class="font-btn" data-size="large">كبير</button><button class="font-btn" data-size="xlarge">كبير جداً</button><button class="font-btn" data-size="xxlarge">أكبر</button></div></div>
+            <div class="menu-section"><h5>🎨 وضع عمى الألوان</h5><div class="color-blind-options"><button class="color-blind-btn" data-mode="default">عادي</button><button class="color-blind-btn" data-mode="protanopia">عمى أحمر-أخضر</button><button class="color-blind-btn" data-mode="deuteranopia">عمى أحمر-أخضر (Deuteranopia)</button><button class="color-blind-btn" data-mode="tritanopia">عمى أزرق-أصفر</button><button class="color-blind-btn" data-mode="high-contrast">تباين عالي</button></div></div>
+            <div class="menu-section"><h5>🔊 القراءة بصوت مرتفع</h5><button class="font-btn" id="startReadingBtn" style="width:100%;margin-bottom:8px;"><i class="fas fa-play"></i> قراءة الصفحة</button><button class="font-btn" id="stopReadingBtn" style="width:100%;"><i class="fas fa-stop"></i> إيقاف القراءة</button></div>
+        </div>
+    </div>
+
+    <svg style="position: absolute; width: 0; height: 0; visibility: hidden;">
+        <defs>
+            <filter id="protanopia-filter"><feColorMatrix type="matrix" values="0.567,0.433,0,0,0,0.558,0.442,0,0,0,0,0.242,0.758,0,0,0,0,0,1,0"/></filter>
+            <filter id="deuteranopia-filter"><feColorMatrix type="matrix" values="0.625,0.375,0,0,0,0.7,0.3,0,0,0,0,0.3,0.7,0,0,0,0,0,1,0"/></filter>
+            <filter id="tritanopia-filter"><feColorMatrix type="matrix" values="0.95,0.05,0,0,0,0,0.433,0.567,0,0,0,0.475,0.525,0,0,0,0,0,1,0"/></filter>
+        </defs>
+    </svg>
+
+    <script>const menuToggle=document.getElementById('menuToggle'),navLinks=document.getElementById('navLinks');if(menuToggle)menuToggle.addEventListener('click',()=>navLinks.classList.toggle('active'));</script>
+    
+            <!-- بوت المحادثة -->
+    <div class="chatbot-button" id="chatbotButton">
+        <i class="fas fa-comment-dots"></i>
+    </div>
+
+    <div class="chatbot-window" id="chatbotWindow">
+        <div class="chatbot-header">
+            <h3>
+                <i class="fas fa-seedling"></i>
+                مساعد غاردنز
+            </h3>
+            <button class="close-chat" id="closeChat">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="welcome-message">
+                <p>🌱 مرحباً بك في <strong>غاردنز</strong>!</p>
+                <p>أنا مساعدك الشخصي للبستنة. كيف يمكنني مساعدتك اليوم؟</p>
+            </div>
+            <div class="message bot">
+                👋 أهلاً! يمكنني مساعدتك في:
+                • معلومات عن الصناديق
+                • تفاصيل الاشتراكات
+                • الأنشطة والمسابقات
+                • نصائح البستنة
+                • طلب صندوق مخصص
+            </div>
+        </div>
+        <div class="chatbot-input-area">
+            <input type="text" class="chatbot-input" id="chatbotInput" placeholder="اكتب رسالتك هنا...">
+            <button class="send-message" id="sendMessage">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+                <!-- ============================================
+         بوت المحادثة المتكامل - غاردنز
+         مع دعم القراءة الصوتية وإمكانية الوصول
+    ============================================ -->
+    
+    <!-- زر فتح البوت -->
+    <div class="chatbot-button" id="chatbotButton" title="فتح المساعد الذكي">
+        ...
+    </div>
+        </div>
+    </div>
+    
+    <script>
+        // إمكانية الوصول
+        (function(){const a=document.getElementById('accessibilityToggle'),am=document.getElementById('accessibilityMenu'),cm=document.getElementById('closeAccessibilityMenu'),dt=document.getElementById('darkModeToggle'),rs=document.getElementById('resetAccessibility'),sr=document.getElementById('startReadingBtn'),st=document.getElementById('stopReadingBtn');let reading=false;const sp=window.speechSynthesis;if(a)a.onclick=e=>{e.stopPropagation();am.classList.toggle('active');};if(cm)cm.onclick=()=>am.classList.remove('active');document.addEventListener('click',e=>{if(am&&!am.contains(e.target)&&!a?.contains(e.target))am.classList.remove('active');});function setDark(e){if(e){document.body.classList.add('dark-mode');localStorage.setItem('darkMode','enabled');if(dt)dt.innerHTML='<i class="fas fa-sun"></i>';}else{document.body.classList.remove('dark-mode');localStorage.setItem('darkMode','disabled');if(dt)dt.innerHTML='<i class="fas fa-moon"></i>';}}if(localStorage.getItem('darkMode')==='enabled')setDark(true);if(dt)dt.onclick=()=>setDark(!document.body.classList.contains('dark-mode'));function setFont(s){document.body.classList.remove('font-small','font-medium','font-large','font-xlarge','font-xxlarge');if(s!=='medium')document.body.classList.add(`font-${s}`);localStorage.setItem('fontSize',s);}if(localStorage.getItem('fontSize')&&localStorage.getItem('fontSize')!=='medium')setFont(localStorage.getItem('fontSize'));document.querySelectorAll('.font-btn[data-size]').forEach(b=>b.onclick=()=>setFont(b.dataset.size));function setColor(m){document.body.classList.remove('protanopia','deuteranopia','tritanopia','high-contrast');if(m!=='default')document.body.classList.add(m);localStorage.setItem('colorBlindMode',m);}if(localStorage.getItem('colorBlindMode')&&localStorage.getItem('colorBlindMode')!=='default')setColor(localStorage.getItem('colorBlindMode'));document.querySelectorAll('.color-blind-btn').forEach(b=>{b.onclick=()=>{setColor(b.dataset.mode);document.querySelectorAll('.color-blind-btn').forEach(bb=>bb.classList.remove('active'));b.classList.add('active');};});const def=document.querySelector('.color-blind-btn[data-mode="default"]');if(def&&(!localStorage.getItem('colorBlindMode')||localStorage.getItem('colorBlindMode')==='default'))def.classList.add('active');function getText(){const c=document.body.cloneNode(true);'.accessibility-toolbar,.accessibility-menu,.chatbot-window,.chatbot-button,.navbar,.footer,script,style'.split(',').forEach(s=>c.querySelectorAll(s).forEach(el=>el.remove()));return c.innerText||c.textContent;}function startRead(){if(reading)stopRead();const t=getText();if(!t.trim())return;if(sp.speaking)sp.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=0.9;u.onstart=()=>{reading=true;if(sr)sr.innerHTML='<i class="fas fa-spinner fa-spin"></i> جاري القراءة...';};u.onend=()=>{reading=false;if(sr)sr.innerHTML='<i class="fas fa-play"></i> قراءة الصفحة';};sp.speak(u);}function stopRead(){if(sp.speaking||sp.pending)sp.cancel();reading=false;if(sr)sr.innerHTML='<i class="fas fa-play"></i> قراءة الصفحة';}if(sr)sr.onclick=startRead;if(st)st.onclick=stopRead;if(rs)rs.onclick=()=>{setDark(false);setFont('medium');setColor('default');stopRead();document.querySelectorAll('.color-blind-btn').forEach(b=>b.classList.remove('active'));if(def)def.classList.add('active');alert('✓ تم إعادة تعيين جميع إعدادات إمكانية الوصول');};document.addEventListener('keydown',e=>{if(e.altKey&&e.key==='d'){e.preventDefault();dt?.click();}if(e.altKey&&e.key==='a'){e.preventDefault();a?.click();}if(e.altKey&&e.key==='r'){e.preventDefault();startRead();}if(e.key==='Escape'){if(am?.classList.contains('active'))am.classList.remove('active');if(reading)stopRead();}});})();
+    </script>
+</body>
+</html>

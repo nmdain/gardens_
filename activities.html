@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="أنشطة وخدمات غاردنز - مسابقات التصوير مع إمكانية رفع الصور، استطلاعات الرأي، محادثات المشورة، دفتر النبات والمزيد.">
+    <title>غاردنز | الأنشطة - مسابقات التصوير ورفع الصور</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .activity-detail {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+        .activity-detail:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+        .activity-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .activity-icon-large {
+            width: 60px;
+            height: 60px;
+            background: var(--beige);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .activity-icon-large i {
+            font-size: 1.8rem;
+            color: var(--primary-green);
+        }
+        .schedule-card {
+            background: var(--beige);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-top: 1rem;
+        }
+        .schedule-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .schedule-item:last-child {
+            border-bottom: none;
+        }
+        .badge {
+            background: var(--primary-green);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        .poll-card {
+            background: var(--white);
+            border: 1px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .poll-option {
+            margin: 1rem 0;
+        }
+        .poll-option label {
+            margin-right: 0.5rem;
+        }
+        
+        /* ============================================
+           تحميل الصور - Upload Image Styles
+        ============================================ */
+        .upload-area {
+            border: 2px dashed var(--primary-green);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--beige);
+            margin-top: 1rem;
+        }
+        .upload-area:hover {
+            background: rgba(90, 110, 63, 0.1);
+            border-color: var(--secondary-green);
+        }
+        .upload-area.drag-over {
+            background: rgba(90, 110, 63, 0.2);
+            border-color: var(--secondary-green);
+        }
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+        }
+        .upload-text {
+            color: var(--brown);
+            margin-bottom: 0.5rem;
+        }
+        .upload-hint {
+            font-size: 0.8rem;
+            color: #888;
+        }
+        .file-input {
+            display: none;
+        }
+        .image-preview {
+            margin-top: 1.5rem;
+            display: none;
+            position: relative;
+        }
+        .image-preview.active {
+            display: block;
+        }
+        .preview-img {
+            max-width: 100%;
+            max-height: 250px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin: 0 auto;
+            display: block;
+        }
+        .remove-image {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #ff4444;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .remove-image:hover {
+            background: #cc0000;
+            transform: scale(1.1);
+        }
+        .upload-form {
+            margin-top: 1rem;
+            display: none;
+        }
+        .upload-form.active {
+            display: block;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--brown);
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-green);
+        }
+        .success-message {
+            background: #4CAF50;
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            display: none;
+            text-align: center;
+        }
+        .success-message.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        .error-message {
+            background: #ff4444;
+            color: white;
+            padding: 0.75rem;
+            border-radius: 10px;
+            margin-top: 0.5rem;
+            display: none;
+            font-size: 0.85rem;
+        }
+        .error-message.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media (max-width: 768px) {
+            .schedule-item { flex-direction: column; gap: 0.5rem; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">غاردنز <span>🌱</span></a>
+            <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="boxes.html">الصناديق</a></li>
+                <li><a href="activities.html" class="active">الأنشطة</a></li>
+                <li><a href="contact.html">تواصل معنا</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero" style="padding: 60px 0;">
+        <div class="container">
+            <div class="hero-content">
+                <h1>الأنشطة والخدمات</h1>
+                <p>انضم إلى مجتمع غاردنز واستمتع بتجربة بستنة متكاملة مع أنشطتنا المتنوعة والخدمات الحصرية.</p>
+            </div>
+        </div>
+    </header>
+
+    <section class="section section-light">
+        <div class="container">
+            <!-- مسابقات التصوير الفوتوغرافي - مع إمكانية تحميل الصور -->
+            <div class="activity-detail" id="photoContest">
+                <div class="activity-header">
+                    <div class="activity-icon-large">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h2>مسابقات التصوير الفوتوغرافي</h2>
+                </div>
+                <p>شارك في مسابقات التصوير الشهرية واربح جوائز قيمة. أرسل أجمل صور حديقتك أو نباتاتك أو مشاريع البستنة المبتكرة. يتم عرض الصور الفائزة على موقعنا وقنوات التواصل الاجتماعي.</p>
+                
+                <div class="schedule-card">
+                    <h4>📸 المسابقة الشهرية القادمة</h4>
+                    <p><strong>الموضوع:</strong> "أجمل زهرة في حديقتي"</p>
+                    <p><strong>آخر موعد للمشاركة:</strong> 30 من كل شهر</p>
+                    <p><strong>الجائزة:</strong> صندوق Cottage مجاني لمدة 3 أشهر + بطاقة هدية بقيمة $50</p>
+                </div>
+
+                <!-- منطقة تحميل الصور -->
+                <div style="margin-top: 1.5rem;">
+                    <h4>📤 شارك الآن في المسابقة</h4>
+                    <p style="font-size: 0.9rem; color: #666; margin-bottom: 1rem;">ارفع صورتك واملأ البيانات للمشاركة في المسابقة</p>
+                    
+                    <!-- منطقة السحب والإفلات -->
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <div class="upload-text">اسحب صورتك هنا أو انقر للاختيار</div>
+                        <div class="upload-hint">يدعم الصور بصيغ JPG, PNG, GIF (حد أقصى 5MB)</div>
+                        <input type="file" id="fileInput" class="file-input" accept="image/jpeg,image/png,image/gif">
+                    </div>
+
+                    <!-- معاينة الصورة -->
+                    <div class="image-preview" id="imagePreview">
+                        <button class="remove-image" id="removeImageBtn">
+                            <i class="fas fa-times"></i>
+                        </button>
+                        <img id="previewImg" class="preview-img" src="" alt="معاينة الصورة">
+                    </div>
+
+                    <!-- نموذج إدخال البيانات -->
+                    <div class="upload-form" id="uploadForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="participantName">الاسم الكامل</label>
+                                <input type="text" id="participantName" placeholder="أدخل اسمك الكامل">
+                            </div>
+                            <div class="form-group">
+                                <label for="participantEmail">البريد الإلكتروني</label>
+                                <input type="email" id="participantEmail" placeholder="example@email.com">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="photoTitle">عنوان الصورة</label>
+                                <input type="text" id="photoTitle" placeholder="مثال: زهرة الربيع في حديقتي">
+                            </div>
+                            <div class="form-group">
+                                <label for="photoLocation">موقع التصوير</label>
+                                <input type="text" id="photoLocation" placeholder="المدينة / المنطقة">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="photoDescription">وصف الصورة (اختياري)</label>
+                            <textarea id="photoDescription" rows="3" placeholder="اكتب قصة أو وصفاً لصورتك..."></textarea>
+                        </div>
+                        <div class="error-message" id="uploadError"></div>
+                        <button class="btn btn-primary" id="submitPhotoBtn" style="width: 100%; margin-top: 0.5rem;">
+                            <i class="fas fa-paper-plane"></i> مشاركة الصورة في المسابقة
+                        </button>
+                        <div class="success-message" id="successMessage">
+                            <i class="fas fa-check-circle"></i> تم استلام مشاركتك بنجاح! سيتم التواصل معك في حال الفوز.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- استطلاعات الرأي الموسمية -->
+            <div class="activity-detail">
+                <div class="activity-header">
+                    <div class="activity-icon-large">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h2>استطلاعات الرأي الموسمية</h2>
+                </div>
+                <p>شارك برأيك وساعدنا في تحسين خدماتنا ومنتجاتنا. استطلاعات الرأي الموسمية تتيح لك التأثير في قراراتنا المستقبلية.</p>
+                <div class="poll-card">
+                    <h4>📊 الاستطلاع الموسمي - الربيع 2024</h4>
+                    <p>ما هو المنتج الذي ترغب في إضافته إلى صناديقنا؟</p>
+                    <div class="poll-option">
+                        <input type="radio" name="poll" id="option1">
+                        <label for="option1">أدوات تقليم احترافية</label>
+                    </div>
+                    <div class="poll-option">
+                        <input type="radio" name="poll" id="option2">
+                        <label for="option2">أسمدة عضوية طبيعية</label>
+                    </div>
+                    <div class="poll-option">
+                        <input type="radio" name="poll" id="option3">
+                        <label for="option3">كتب إرشادية عن البستنة</label>
+                    </div>
+                    <div class="poll-option">
+                        <input type="radio" name="poll" id="option4">
+                        <label for="option4">أواني زراعة فخارية يدوية</label>
+                    </div>
+                    <button class="btn btn-primary" style="margin-top: 1rem;" id="voteBtn">تصويت</button>
+                </div>
+            </div>
+
+            <!-- محادثات تقديم المشورة عبر الإنترنت -->
+            <div class="activity-detail">
+                <div class="activity-header">
+                    <div class="activity-icon-large">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h2>محادثات تقديم المشورة عبر الإنترنت</h2>
+                </div>
+                <p>جلسات أسبوعية مباشرة مع خبراء البستنة المحترفين. احصل على إجابات لأسئلتك واستفساراتك حول زراعة النباتات والعناية بالحدائق.</p>
+                <div class="schedule-card">
+                    <h4>💬 جدول الجلسات القادمة</h4>
+                    <div class="schedule-item">
+                        <span><strong>الأحد</strong> - البستنة المنزلية للمبتدئين</span>
+                        <span class="badge">8:00 مساءً</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span><strong>الثلاثاء</strong> - العناية بالنباتات الداخلية</span>
+                        <span class="badge">7:00 مساءً</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span><strong>الخميس</strong> - الزراعة العضوية ومكافحة الآفات</span>
+                        <span class="badge">8:30 مساءً</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span><strong>السبت</strong> - تصميم الحدائق المنزلية</span>
+                        <span class="badge">4:00 مساءً</span>
+                    </div>
+                </div>
+                <a href="contact.html" class="btn btn-secondary" style="margin-top: 1rem;">سجل للحضور</a>
+            </div>
+
+            <!-- دفتر النبات وملاحظات التقدم -->
+            <div class="activity-detail">
+                <div class="activity-header">
+                    <div class="activity-icon-large">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h2>دفتر النبات وملاحظات التقدم</h2>
+                </div>
+                <p>أداة رقمية متكاملة تساعدك على تتبع تقدم نباتاتك. سجل مواعيد الري والتسميد، أضف صوراً لتطور النمو، واحصل على نصائح مخصصة بناءً على نوع النباتات التي تزرعها.</p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
+                    <div style="background: var(--beige); padding: 1rem; border-radius: 12px; text-align: center;">
+                        <i class="fas fa-calendar-alt" style="font-size: 1.5rem; color: var(--primary-green);"></i>
+                        <p style="margin-top: 0.5rem;">تتبع مواعيد الري</p>
+                    </div>
+                    <div style="background: var(--beige); padding: 1rem; border-radius: 12px; text-align: center;">
+                        <i class="fas fa-chart-line" style="font-size: 1.5rem; color: var(--primary-green);"></i>
+                        <p style="margin-top: 0.5rem;">مراقبة نمو النباتات</p>
+                    </div>
+                    <div style="background: var(--beige); padding: 1rem; border-radius: 12px; text-align: center;">
+                        <i class="fas fa-lightbulb" style="font-size: 1.5rem; color: var(--primary-green);"></i>
+                        <p style="margin-top: 0.5rem;">نصائح مخصصة</p>
+                    </div>
+                    <div style="background: var(--beige); padding: 1rem; border-radius: 12px; text-align: center;">
+                        <i class="fas fa-images" style="font-size: 1.5rem; color: var(--primary-green);"></i>
+                        <p style="margin-top: 0.5rem;">ألبوم صور للنباتات</p>
+                    </div>
+                </div>
+                <a href="contact.html" class="btn btn-primary" style="margin-top: 1rem;">ابدأ استخدام دفتر النبات</a>
+            </div>
+
+            <!-- المدونة -->
+            <div class="activity-detail">
+                <div class="activity-header">
+                    <div class="activity-icon-large">
+                        <i class="fas fa-blog"></i>
+                    </div>
+                    <h2>المدونة الأسبوعية</h2>
+                </div>
+                <p>تابع مدونتنا الأسبوعية للحصول على أحدث النصائح والإرشادات في عالم البستنة. ننشر مقالات مفيدة، وصفات باستخدام منتجات Oddbox، وقصص نجاح من مجتمع غاردنز.</p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                    <div style="border-right: 3px solid var(--primary-green); padding-right: 1rem;">
+                        <h4>كيف تبدأ حديقتك المنزلية</h4>
+                        <p style="font-size: 0.9rem; color: #666;">دليل شامل للمبتدئين لزراعة أول نبتة في المنزل</p>
+                    </div>
+                    <div style="border-right: 3px solid var(--primary-green); padding-right: 1rem;">
+                        <h4>5 نصائح للعناية بالنباتات في الصيف</h4>
+                        <p style="font-size: 0.9rem; color: #666;">حماية نباتاتك من حرارة الصيف الشديدة</p>
+                    </div>
+                    <div style="border-right: 3px solid var(--primary-green); padding-right: 1rem;">
+                        <h4>وصفات لذيذة باستخدام Oddbox</h4>
+                        <p style="font-size: 0.9rem; color: #666;">أفكار مبتكرة لاستخدام الخضروات غير التقليدية</p>
+                    </div>
+                </div>
+                <a href="#" class="btn btn-secondary" style="margin-top: 1rem;">اقرأ المزيد</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div><h4>غاردنز</h4><p>نقدم أفضل صناديق البستنة للمبتدئين والهواة، مع خدمات استشارية ومجتمع بستنة نابض بالحياة.</p><div class="social-links"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div></div>
+                <div><h4>روابط سريعة</h4><ul class="footer-links"><li><a href="index.html">الرئيسية</a></li><li><a href="boxes.html">الصناديق</a></li><li><a href="activities.html">الأنشطة</a></li><li><a href="contact.html">تواصل معنا</a></li></ul></div>
+                <div><h4>الأنشطة</h4><ul class="footer-links"><li><a href="activities.html#photoContest">مسابقات التصوير</a></li><li><a href="activities.html">استطلاعات الرأي</a></li><li><a href="activities.html">محادثات المشورة</a></li><li><a href="activities.html">دفتر النبات</a></li></ul></div>
+                <div><h4>تواصل معنا</h4><ul class="footer-links"><li><i class="fas fa-envelope"></i> info@gardens.com</li><li><i class="fas fa-phone"></i> +962 7 1234 5678</li><li><i class="fas fa-map-marker-alt"></i> عمان، الأردن</li></ul></div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2024 غاردنز. جميع الحقوق محفوظة.</p></div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         بوت المحادثة المتكامل (نسخة واحدة فقط)
+    ============================================ -->
+    <div class="chatbot-button" id="chatbotButton" title="فتح المساعد الذكي">
+        <i class="fas fa-comment-dots"></i>
+    </div>
+
+    <div class="chatbot-window" id="chatbotWindow">
+        <div class="chatbot-header">
+            <h3><i class="fas fa-seedling"></i> مساعد غاردنز الذكي</h3>
+            <div>
+                <button class="close-chat" id="speakChatMessage" title="قراءة آخر رسالة" style="background: none; border: none; color: white; margin-left: 10px; cursor: pointer;"><i class="fas fa-volume-up"></i></button>
+                <button class="close-chat" id="closeChat" title="إغلاق" style="background: none; border: none; color: white; cursor: pointer;"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="welcome-message">
+                <p>🌱 <strong>مرحباً بك في غاردنز!</strong></p>
+                <p>أنا مساعدك الشخصي للبستنة. يمكنني مساعدتك في:</p>
+                <p>📦 معلومات عن الصناديق • 💰 الأسعار والاشتراكات<br>🎯 الأنشطة والمسابقات • 🌿 نصائح البستنة<br>🎁 طلب صناديق مخصصة • 📞 التواصل مع الدعم</p>
+            </div>
+        </div>
+        <div class="chatbot-input-area">
+            <input type="text" class="chatbot-input" id="chatbotInput" placeholder="اكتب سؤالك هنا...">
+            <button class="send-message" id="sendMessage" title="إرسال"><i class="fas fa-paper-plane"></i></button>
+        </div>
+        <div style="padding: 8px; text-align: center; font-size: 0.7rem; color: #999; border-top: 1px solid #eee;">
+            <i class="fas fa-microphone-alt"></i> يمكنك النقر على أي رد لسماعه
+        </div>
+    </div>
+
+    <!-- شريط إمكانية الوصول -->
+    <div class="accessibility-toolbar">
+        <button class="accessibility-btn" id="accessibilityToggle"><i class="fas fa-universal-access"></i></button>
+        <button class="accessibility-btn" id="darkModeToggle"><i class="fas fa-moon"></i></button>
+        <button class="accessibility-btn" id="readModeToggle"><i class="fas fa-volume-up"></i></button>
+        <button class="accessibility-btn" id="resetAccessibility"><i class="fas fa-undo-alt"></i></button>
+    </div>
+    <div class="accessibility-menu" id="accessibilityMenu">
+        <div class="accessibility-menu-header"><h4><i class="fas fa-universal-access"></i> إمكانية الوصول</h4><button class="close-menu" id="closeAccessibilityMenu"><i class="fas fa-times"></i></button></div>
+        <div class="accessibility-menu-content">
+            <div class="menu-section"><h5>📏 حجم الخط</h5><div class="font-controls"><button class="font-btn" data-size="small">صغير</button><button class="font-btn" data-size="medium">عادي</button><button class="font-btn" data-size="large">كبير</button><button class="font-btn" data-size="xlarge">كبير جداً</button><button class="font-btn" data-size="xxlarge">أكبر</button></div></div>
+            <div class="menu-section"><h5>🎨 وضع عمى الألوان</h5><div class="color-blind-options"><button class="color-blind-btn" data-mode="default">عادي</button><button class="color-blind-btn" data-mode="protanopia">عمى أحمر-أخضر</button><button class="color-blind-btn" data-mode="deuteranopia">عمى أحمر-أخضر (Deuteranopia)</button><button class="color-blind-btn" data-mode="tritanopia">عمى أزرق-أصفر</button><button class="color-blind-btn" data-mode="high-contrast">تباين عالي</button></div></div>
+            <div class="menu-section"><h5>🔊 القراءة بصوت مرتفع</h5><button class="font-btn" id="startReadingBtn" style="width:100%;margin-bottom:8px;"><i class="fas fa-play"></i> قراءة الصفحة</button><button class="font-btn" id="stopReadingBtn" style="width:100%;"><i class="fas fa-stop"></i> إيقاف القراءة</button></div>
+        </div>
+    </div>
+
+    <svg style="position: absolute; width: 0; height: 0; visibility: hidden;">
+        <defs>
+            <filter id="protanopia-filter"><feColorMatrix type="matrix" values="0.567,0.433,0,0,0,0.558,0.442,0,0,0,0,0.242,0.758,0,0,0,0,0,1,0"/></filter>
+            <filter id="deuteranopia-filter"><feColorMatrix type="matrix" values="0.625,0.375,0,0,0,0.7,0.3,0,0,0,0,0.3,0.7,0,0,0,0,0,1,0"/></filter>
+            <filter id="tritanopia-filter"><feColorMatrix type="matrix" values="0.95,0.05,0,0,0,0,0.433,0.567,0,0,0,0.475,0.525,0,0,0,0,0,1,0"/></filter>
+        </defs>
+    </svg>
+
+    <script>
+        // قائمة الجوال
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        if (menuToggle) menuToggle.addEventListener('click', () => navLinks.classList.toggle('active'));
+    </script>
+
+    <script>
+        // ============================================
+        // نظام تحميل الصور للمسابقة (تم إصلاحه)
+        // ============================================
+        
+        // عناصر الصفحة
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const imagePreview = document.getElementById('imagePreview');
+        const previewImg = document.getElementById('previewImg');
+        const removeImageBtn = document.getElementById('removeImageBtn');
+        const uploadForm = document.getElementById('uploadForm');
+        const submitPhotoBtn = document.getElementById('submitPhotoBtn');
+        const successMessage = document.getElementById('successMessage');
+        const uploadError = document.getElementById('uploadError');
+        
+        let selectedFile = null;
+        
+        // فتح نافذة اختيار الملف عند النقر على منطقة الرفع
+        if (uploadArea) {
+            uploadArea.addEventListener('click', function() {
+                fileInput.click();
+            });
+        }
+        
+        // معالجة اختيار الملف
+        if (fileInput) {
+            fileInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    handleFile(file);
+                }
+            });
+        }
+        
+        // معالجة السحب والإفلات (Drag and Drop)
+        if (uploadArea) {
+            uploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                uploadArea.classList.add('drag-over');
+            });
+            
+            uploadArea.addEventListener('dragleave', function() {
+                uploadArea.classList.remove('drag-over');
+            });
+            
+            uploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                uploadArea.classList.remove('drag-over');
+                const file = e.dataTransfer.files[0];
+                if (file) {
+                    handleFile(file);
+                }
+            });
+        }
+        
+        // دالة معالجة الملف
+        function handleFile(file) {
+            // التحقق من نوع الملف
+            const allowedTypes = ['image/jpeg', 'image/png', 'image/gif'];
+            if (!allowedTypes.includes(file.type)) {
+                showError('نوع الملف غير مدعوم. يرجى رفع صورة بصيغة JPG, PNG, أو GIF');
+                return;
+            }
+            
+            // التحقق من حجم الملف (5MB كحد أقصى)
+            const maxSize = 5 * 1024 * 1024;
+            if (file.size > maxSize) {
+                showError('حجم الصورة كبير جداً. الحد الأقصى المسموح هو 5MB');
+                return;
+            }
+            
+            selectedFile = file;
+            
+            // عرض معاينة الصورة
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                previewImg.src = e.target.result;
+                imagePreview.classList.add('active');
+                uploadArea.style.display = 'none';
+                uploadForm.classList.add('active');
+                hideError();
+            };
+            reader.readAsDataURL(file);
+        }
+        
+        // إزالة الصورة
+        if (removeImageBtn) {
+            removeImageBtn.addEventListener('click', function() {
+                selectedFile = null;
+                imagePreview.classList.remove('active');
+                uploadArea.style.display = 'block';
+                uploadForm.classList.remove('active');
+                fileInput.value = '';
+                hideError();
+                successMessage.classList.remove('active');
+                // إعادة تعيين النموذج
+                document.getElementById('participantName').value = '';
+                document.getElementById('participantEmail').value = '';
+                document.getElementById('photoTitle').value = '';
+                document.getElementById('photoLocation').value = '';
+                document.getElementById('photoDescription').value = '';
+            });
+        }
+        
+        // إظهار رسالة خطأ
+        function showError(message) {
+            uploadError.textContent = message;
+            uploadError.classList.add('active');
+        }
+        
+        // إخفاء رسالة الخطأ
+        function hideError() {
+            uploadError.classList.remove('active');
+        }
+        
+        // التحقق من صحة النموذج
+        function validateForm() {
+            const name = document.getElementById('participantName').value.trim();
+            const email = document.getElementById('participantEmail').value.trim();
+            const title = document.getElementById('photoTitle').value.trim();
+            
+            if (!name) {
+                showError('الرجاء إدخال الاسم الكامل');
+                return false;
+            }
+            if (!email) {
+                showError('الرجاء إدخال البريد الإلكتروني');
+                return false;
+            }
+            if (!email.includes('@') || !email.includes('.')) {
+                showError('الرجاء إدخال بريد إلكتروني صحيح');
+                return false;
+            }
+            if (!title) {
+                showError('الرجاء إدخال عنوان للصورة');
+                return false;
+            }
+            if (!selectedFile) {
+                showError('الرجاء اختيار صورة للمشاركة');
+                return false;
+            }
+            return true;
+        }
+        
+        // إرسال المشاركة
+        if (submitPhotoBtn) {
+            submitPhotoBtn.addEventListener('click', function() {
+                if (!validateForm()) return;
+                
+                // محاكاة إرسال البيانات
+                successMessage.classList.add('active');
+                
+                // إعادة تعيين النموذج بعد ثانيتين
+                setTimeout(function() {
+                    // إعادة تعيين المتغيرات
+                    selectedFile = null;
+                    imagePreview.classList.remove('active');
+                    uploadArea.style.display = 'block';
+                    uploadForm.classList.remove('active');
+                    fileInput.value = '';
+                    
+                    // إعادة تعيين حقول النموذج
+                    document.getElementById('participantName').value = '';
+                    document.getElementById('participantEmail').value = '';
+                    document.getElementById('photoTitle').value = '';
+                    document.getElementById('photoLocation').value = '';
+                    document.getElementById('photoDescription').value = '';
+                    
+                    // إخفاء رسالة النجاح بعد 3 ثواني
+                    setTimeout(function() {
+                        successMessage.classList.remove('active');
+                    }, 3000);
+                }, 2000);
+            });
+        }
+        
+        // زر التصويت
+        const voteBtn = document.getElementById('voteBtn');
+        if (voteBtn) {
+            voteBtn.addEventListener('click', function() {
+                alert('شكراً لمشاركتك في استطلاع الرأي!');
+            });
+        }
+    </script>
+
+    <script>
+        // ============================================
+        // بوت المحادثة
+        // ============================================
+        (function() {
+            const chatbotButton = document.getElementById('chatbotButton');
+            const chatbotWindow = document.getElementById('chatbotWindow');
+            const closeChat = document.getElementById('closeChat');
+            const speakChatMessage = document.getElementById('speakChatMessage');
+            const sendMessageBtn = document.getElementById('sendMessage');
+            const chatbotInput = document.getElementById('chatbotInput');
+            const chatbotMessages = document.getElementById('chatbotMessages');
+            let lastBotMessage = '';
+            const speechSynth = window.speechSynthesis;
+
+            const botResponses = {
+                'مرحبا': '🌱 مرحباً بك في غاردنز! كيف يمكنني مساعدتك؟',
+                'السلام عليكم': 'وعليكم السلام ورحمة الله! 🌿 أهلاً بك.',
+                'الصناديق': '📦 لدينا 3 صناديق: Oddbox ($29/شهر)، Flourish ($79/فصلية)، Cottage ($35/شهر)',
+                'oddbox': '🥕 Oddbox: خضروات غير طبيعية، مدونة أسبوعية، شحن أسبوعي، بذور. السعر: $29/شهر',
+                'flourish': '🌿 Flourish: 4 صناديق سنوياً، بذور مع صواني، علبة ري، صابون طبيعي. السعر: $79/فصلية',
+                'cottage': '🏡 Cottage: صندوق شهري، بذور زهور برية، بطاقات معلومات. السعر: $35/شهر',
+                'سعر': '💰 الأسعار: Oddbox $29/شهر، Flourish $79/فصلية، Cottage $35/شهر',
+                'نصائح': '🌿 نصائح: اسقِ النباتات صباحاً، استخدم تربة غنية، راقب الآفات',
+                'اتصال': '📞 تواصل: info@gardens.com | هاتف: +962 7 1234 5678',
+                'شكرا': '🌿 العفو! هل لديك سؤال آخر؟',
+                'مساعدة': '❓ اسأل عن: الصناديق، الأسعار، النصائح، الاتصال',
+                'default': '🌱 كيف يمكنني مساعدتك؟ اسأل عن الصناديق أو الأسعار أو النصائح.'
+            };
+
+            function getResponse(msg) {
+                const m = msg.toLowerCase().trim();
+                if (botResponses[m]) return botResponses[m];
+                if (m.includes('oddbox')) return botResponses['oddbox'];
+                if (m.includes('flourish')) return botResponses['flourish'];
+                if (m.includes('cottage')) return botResponses['cottage'];
+                if (m.includes('سعر') || m.includes('كم')) return botResponses['سعر'];
+                if (m.includes('نصيحة')) return botResponses['نصائح'];
+                if (m.includes('اتصال') || m.includes('هاتف')) return botResponses['اتصال'];
+                if (m.includes('شكر')) return botResponses['شكرا'];
+                return botResponses['default'];
+            }
+
+            function addMessage(text, isUser) {
+                const div = document.createElement('div');
+                div.className = `message ${isUser ? 'user' : 'bot'}`;
+                div.innerHTML = text;
+                if (!isUser) {
+                    const plain = text.replace(/<[^>]*>/g, '');
+                    lastBotMessage = plain;
+                    div.style.cursor = 'pointer';
+                    div.title = '🔊 انقر لسماع الرسالة';
+                    div.onclick = function() { 
+                        if (speechSynth) { 
+                            speechSynth.cancel(); 
+                            speechSynth.speak(new SpeechSynthesisUtterance(plain)); 
+                        } 
+                    };
+                }
+                chatbotMessages.appendChild(div);
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+            }
+
+            function showTyping() {
+                const typing = document.createElement('div');
+                typing.className = 'typing-indicator';
+                typing.id = 'typingIndicator';
+                typing.innerHTML = '<span></span><span></span><span></span>';
+                chatbotMessages.appendChild(typing);
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+            }
+            function hideTyping() { 
+                const indicator = document.getElementById('typingIndicator');
+                if (indicator) indicator.remove(); 
+            }
+
+            function sendMessage() {
+                const msg = chatbotInput.value.trim();
+                if (!msg) return;
+                addMessage(`<strong>أنت:</strong> ${msg.replace(/[<>]/g, '')}`, true);
+                chatbotInput.value = '';
+                showTyping();
+                setTimeout(function() {
+                    hideTyping();
+                    addMessage(getResponse(msg), false);
+                }, 500);
+            }
+
+            function readLast() { 
+                if (lastBotMessage && speechSynth) { 
+                    speechSynth.cancel(); 
+                    speechSynth.speak(new SpeechSynthesisUtterance(lastBotMessage)); 
+                } 
+            }
+            function toggleChat() { 
+                chatbotWindow.classList.toggle('active'); 
+                if (chatbotWindow.classList.contains('active')) chatbotInput.focus(); 
+            }
+
+            if (chatbotButton) chatbotButton.onclick = toggleChat;
+            if (closeChat) closeChat.onclick = toggleChat;
+            if (speakChatMessage) speakChatMessage.onclick = readLast;
+            if (sendMessageBtn) sendMessageBtn.onclick = sendMessage;
+            if (chatbotInput) chatbotInput.onkeypress = function(e) { 
+                if (e.key === 'Enter') sendMessage(); 
+            };
+            document.addEventListener('click', function(e) { 
+                if (chatbotWindow && !chatbotWindow.contains(e.target) && !chatbotButton?.contains(e.target) && chatbotWindow.classList.contains('active')) {
+                    chatbotWindow.classList.remove('active');
+                }
+            });
+            setTimeout(function() { 
+                if (chatbotMessages.children.length === 1) addMessage('👋 مرحباً! اسألني عن الصناديق أو الأسعار.', false); 
+            }, 500);
+        })();
+    </script>
+
+    <script>
+        // ============================================
+        // إمكانية الوصول
+        // ============================================
+        (function() {
+            const aToggle = document.getElementById('accessibilityToggle');
+            const aMenu = document.getElementById('accessibilityMenu');
+            const closeMenu = document.getElementById('closeAccessibilityMenu');
+            const darkToggle = document.getElementById('darkModeToggle');
+            const resetBtn = document.getElementById('resetAccessibility');
+            const startRead = document.getElementById('startReadingBtn');
+            const stopRead = document.getElementById('stopReadingBtn');
+            let isReading = false;
+            let currentSpeech = null;
+            const speech = window.speechSynthesis;
+
+            if (aToggle) aToggle.onclick = function(e) { e.stopPropagation(); aMenu.classList.toggle('active'); };
+            if (closeMenu) closeMenu.onclick = function() { aMenu.classList.remove('active'); };
+            document.addEventListener('click', function(e) { if (aMenu && !aMenu.contains(e.target) && !aToggle?.contains(e.target)) aMenu.classList.remove('active'); });
+
+            function setDark(enabled) {
+                if (enabled) { document.body.classList.add('dark-mode'); localStorage.setItem('darkMode', 'enabled'); if (darkToggle) darkToggle.innerHTML = '<i class="fas fa-sun"></i>'; }
+                else { document.body.classList.remove('dark-mode'); localStorage.setItem('darkMode', 'disabled'); if (darkToggle) darkToggle.innerHTML = '<i class="fas fa-moon"></i>'; }
+            }
+            if (localStorage.getItem('darkMode') === 'enabled') setDark(true);
+            if (darkToggle) darkToggle.onclick = function() { setDark(!document.body.classList.contains('dark-mode')); };
+
+            function setFont(size) {
+                document.body.classList.remove('font-small', 'font-medium', 'font-large', 'font-xlarge', 'font-xxlarge');
+                if (size !== 'medium') document.body.classList.add(`font-${size}`);
+                localStorage.setItem('fontSize', size);
+            }
+            if (localStorage.getItem('fontSize') && localStorage.getItem('fontSize') !== 'medium') setFont(localStorage.getItem('fontSize'));
+            document.querySelectorAll('.font-btn[data-size]').forEach(function(btn) { 
+                btn.onclick = function() { setFont(btn.getAttribute('data-size')); };
+            });
+
+            function setColorMode(mode) {
+                document.body.classList.remove('protanopia', 'deuteranopia', 'tritanopia', 'high-contrast');
+                if (mode !== 'default') document.body.classList.add(mode);
+                localStorage.setItem('colorBlindMode', mode);
+            }
+            if (localStorage.getItem('colorBlindMode') && localStorage.getItem('colorBlindMode') !== 'default') setColorMode(localStorage.getItem('colorBlindMode'));
+            document.querySelectorAll('.color-blind-btn').forEach(function(btn) {
+                btn.onclick = function() { 
+                    setColorMode(btn.getAttribute('data-mode')); 
+                    document.querySelectorAll('.color-blind-btn').forEach(function(b) { b.classList.remove('active'); }); 
+                    btn.classList.add('active'); 
+                };
+            });
+            const defaultMode = document.querySelector('.color-blind-btn[data-mode="default"]');
+            if (defaultMode && (!localStorage.getItem('colorBlindMode') || localStorage.getItem('colorBlindMode') === 'default')) defaultMode.classList.add('active');
+
+            function getPageText() {
+                const clone = document.body.cloneNode(true);
+                '.accessibility-toolbar, .accessibility-menu, .chatbot-window, .chatbot-button, .navbar, .footer, script, style'.split(',').forEach(function(s) { 
+                    clone.querySelectorAll(s).forEach(function(el) { el.remove(); }); 
+                });
+                return clone.innerText || clone.textContent;
+            }
+            function startReading() {
+                if (isReading) stopReading();
+                const text = getPageText();
+                if (!text.trim()) return;
+                if (speech.speaking) speech.cancel();
+                currentSpeech = new SpeechSynthesisUtterance(text);
+                currentSpeech.lang = 'ar-SA';
+                currentSpeech.rate = 0.9;
+                currentSpeech.onstart = function() { 
+                    isReading = true; 
+                    if (startRead) startRead.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري القراءة...'; 
+                };
+                currentSpeech.onend = function() { 
+                    isReading = false; 
+                    if (startRead) startRead.innerHTML = '<i class="fas fa-play"></i> قراءة الصفحة'; 
+                };
+                speech.speak(currentSpeech);
+            }
+            function stopReading() { 
+                if (speech.speaking || speech.pending) speech.cancel(); 
+                isReading = false; 
+                if (startRead) startRead.innerHTML = '<i class="fas fa-play"></i> قراءة الصفحة'; 
+            }
+            if (startRead) startRead.onclick = startReading;
+            if (stopRead) stopRead.onclick = stopReading;
+
+            if (resetBtn) resetBtn.onclick = function() { 
+                setDark(false); 
+                setFont('medium'); 
+                setColorMode('default'); 
+                stopReading(); 
+                document.querySelectorAll('.color-blind-btn').forEach(function(b) { b.classList.remove('active'); }); 
+                if (defaultMode) defaultMode.classList.add('active'); 
+                alert('✓ تم إعادة تعيين الإعدادات'); 
+            };
+
+            document.addEventListener('keydown', function(e) {
+                if (e.altKey && e.key === 'd') { e.preventDefault(); if (darkToggle) darkToggle.click(); }
+                if (e.altKey && e.key === 'a') { e.preventDefault(); if (aToggle) aToggle.click(); }
+                if (e.altKey && e.key === 'r') { e.preventDefault(); startReading(); }
+                if (e.key === 'Escape') { if (aMenu?.classList.contains('active')) aMenu.classList.remove('active'); if (isReading) stopReading(); }
+            });
+        })();
+    </script>
+</body>
+</html>

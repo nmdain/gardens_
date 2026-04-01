@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="تواصل مع غاردنز - استفسارات عن الصناديق، طلبات مخصصة للشركات.">
+    <title>غاردنز | تواصل معنا</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+        .form-card { background: var(--white); padding: 2rem; border-radius: 20px; box-shadow: var(--shadow); }
+        .info-card { background: var(--beige); padding: 2rem; border-radius: 20px; }
+        .info-item { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; padding: 1rem; background: var(--white); border-radius: 12px; }
+        .info-icon { width: 50px; height: 50px; background: var(--beige); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .info-icon i { font-size: 1.3rem; color: var(--primary-green); }
+        .faq-item { margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(0,0,0,0.1); }
+        .faq-question { font-weight: 600; color: var(--brown); margin-bottom: 0.5rem; cursor: pointer; display: flex; justify-content: space-between; }
+        .faq-answer { color: #666; font-size: 0.95rem; display: none; }
+        .faq-answer.active { display: block; }
+        @media (max-width: 768px) { .contact-wrapper { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">غاردنز <span>🌱</span></a>
+            <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="boxes.html">الصناديق</a></li>
+                <li><a href="activities.html">الأنشطة</a></li>
+                <li><a href="contact.html" class="active">تواصل معنا</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero" style="padding: 60px 0;">
+        <div class="container"><div class="hero-content"><h1>تواصل معنا</h1><p>لديك سؤال؟ نحن هنا لمساعدتك.</p></div></div>
+    </header>
+
+    <section class="section section-light">
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="form-card">
+                    <h3>أرسل لنا رسالة</h3>
+                    <p style="margin-bottom:1.5rem;">سنرد عليك خلال 24 ساعة</p>
+                    <form action="#" method="POST">
+                        <div class="form-group"><label for="name">الاسم الكامل</label><input type="text" id="name" required placeholder="أدخل اسمك"></div>
+                        <div class="form-group"><label for="email">البريد الإلكتروني</label><input type="email" id="email" required placeholder="example@email.com"></div>
+                        <div class="form-group"><label for="phone">رقم الهاتف</label><input type="tel" id="phone" placeholder="+962 7 1234 5678"></div>
+                        <div class="form-group"><label for="subject">نوع الاستفسار</label><select id="subject"><option>استفسار عن الصناديق</option><option>طلب صندوق مخصص للشركات</option><option>استفسار عن الاشتراكات</option><option>استفسار عام</option></select></div>
+                        <div class="form-group"><label for="message">رسالتك</label><textarea id="message" rows="5" required placeholder="اكتب رسالتك..."></textarea></div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;">إرسال الرسالة</button>
+                    </form>
+                </div>
+                <div>
+                    <div class="info-card">
+                        <h3>معلومات الاتصال</h3>
+                        <div class="info-item"><div class="info-icon"><i class="fas fa-map-marker-alt"></i></div><div><strong>العنوان</strong><p>عمان، الأردن - شارع المدينة المنورة</p></div></div>
+                        <div class="info-item"><div class="info-icon"><i class="fas fa-phone"></i></div><div><strong>الهاتف</strong><p>+962 7 1234 5678</p></div></div>
+                        <div class="info-item"><div class="info-icon"><i class="fas fa-envelope"></i></div><div><strong>البريد الإلكتروني</strong><p>info@gardens.com<br>corporate@gardens.com</p></div></div>
+                        <div class="info-item"><div class="info-icon"><i class="fas fa-clock"></i></div><div><strong>ساعات العمل</strong><p>الأحد - الخميس: 9ص - 6م</p></div></div>
+                    </div>
+                    <div class="custom-box-section" style="margin-top:1.5rem; background:var(--white); padding:1.5rem; border-radius:20px; border-right:4px solid var(--primary-green);">
+                        <h3>🎁 صناديق مخصصة للشركات</h3>
+                        <p>نقدم صناديق مخصصة حسب طلبك مع إمكانية إضافة شعار شركتك.</p>
+                        <a href="mailto:corporate@gardens.com" class="btn btn-primary" style="margin-top:1rem;">تواصل مع فريق المبيعات</a>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-top:4rem;">
+                <div class="section-header"><h2>الأسئلة الشائعة</h2><p>أجوبة على أكثر الأسئلة التي تصلنا</p></div>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(350px,1fr)); gap:1.5rem;">
+                    <div class="faq-item"><div class="faq-question" onclick="toggleFAQ(this)">كيف يمكنني الاشتراك؟ <i class="fas fa-chevron-down"></i></div><div class="faq-answer">يمكنك الاشتراك من خلال صفحة الصناديق أو الاتصال بنا.</div></div>
+                    <div class="faq-item"><div class="faq-question" onclick="toggleFAQ(this)">ما هي تكاليف الشحن؟ <i class="fas fa-chevron-down"></i></div><div class="faq-answer">الشحن مجاني داخل الأردن لجميع الاشتراكات.</div></div>
+                    <div class="faq-item"><div class="faq-question" onclick="toggleFAQ(this)">هل يمكنني إلغاء الاشتراك؟ <i class="fas fa-chevron-down"></i></div><div class="faq-answer">نعم، يمكنك إلغاء الاشتراك في أي وقت دون رسوم.</div></div>
+                    <div class="faq-item"><div class="faq-question" onclick="toggleFAQ(this)">هل المنتجات عضوية؟ <i class="fas fa-chevron-down"></i></div><div class="faq-answer">نعم، جميع بذورنا ومنتجاتنا من مصادر عضوية.</div></div>
+                    <div class="faq-item"><div class="faq-question" onclick="toggleFAQ(this)">كيف أطلب صندوق مخصص للشركات؟ <i class="fas fa-chevron-down"></i></div><div class="faq-answer">تواصل معنا على corporate@gardens.com</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container"><div class="footer-grid"><div><h4>غاردنز</h4><p>أفضل صناديق البستنة للمبتدئين.</p><div class="social-links"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div></div><div><h4>روابط سريعة</h4><ul class="footer-links"><li><a href="index.html">الرئيسية</a></li><li><a href="boxes.html">الصناديق</a></li><li><a href="activities.html">الأنشطة</a></li><li><a href="contact.html">تواصل معنا</a></li></ul></div><div><h4>خدماتنا</h4><ul class="footer-links"><li><a href="boxes.html">صناديق الاشتراك</a></li><li><a href="boxes.html">صناديق مخصصة</a></li></ul></div><div><h4>تواصل معنا</h4><ul class="footer-links"><li><i class="fas fa-envelope"></i> info@gardens.com</li><li><i class="fas fa-phone"></i> +962 7 1234 5678</li></ul></div></div><div class="footer-bottom"><p>&copy; 2024 غاردنز. جميع الحقوق محفوظة.</p></div></div>
+    </footer>
+
+    <!-- بوت المحادثة -->
+            <!-- بوت المحادثة -->
+    <div class="chatbot-button" id="chatbotButton">
+        <i class="fas fa-comment-dots"></i>
+    </div>
+
+    <div class="chatbot-window" id="chatbotWindow">
+        <div class="chatbot-header">
+            <h3>
+                <i class="fas fa-seedling"></i>
+                مساعد غاردنز
+            </h3>
+            <button class="close-chat" id="closeChat">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="welcome-message">
+                <p>🌱 مرحباً بك في <strong>غاردنز</strong>!</p>
+                <p>أنا مساعدك الشخصي للبستنة. كيف يمكنني مساعدتك اليوم؟</p>
+            </div>
+            <div class="message bot">
+                👋 أهلاً! يمكنني مساعدتك في:
+                • معلومات عن الصناديق
+                • تفاصيل الاشتراكات
+                • الأنشطة والمسابقات
+                • نصائح البستنة
+                • طلب صندوق مخصص
+            </div>
+        </div>
+        <div class="chatbot-input-area">
+            <input type="text" class="chatbot-input" id="chatbotInput" placeholder="اكتب رسالتك هنا...">
+            <button class="send-message" id="sendMessage">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+                <!-- ============================================
+         بوت المحادثة المتكامل - غاردنز
+         مع دعم القراءة الصوتية وإمكانية الوصول
+    ============================================ -->
+    
+    <!-- زر فتح البوت -->
+    <div class="chatbot-button" id="chatbotButton" title="فتح المساعد الذكي">
+        ...
+    </div>
+        </div>
+    </div>
+</body>
+</html>
